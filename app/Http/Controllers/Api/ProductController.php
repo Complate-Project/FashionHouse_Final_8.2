@@ -94,7 +94,7 @@ class ProductController extends Controller
             'status' => $status,
             'shop' => $user_id,
         ]);
-       return redirect(route('product.index'))->with('success','Medicine Added Successfully');
+       return redirect(route('api.product.index'))->with('success','Medicine Added Successfully');
     }
 
 
@@ -147,7 +147,7 @@ class ProductController extends Controller
             'status' => $status,
             'shop' => $user_id,         
         ]);
-        return redirect(route('product.index'))->with('success','Medicine Updated Successfully');
+        return redirect(route('api.product.index'))->with('success','Medicine Updated Successfully');
     }
 
     public function status(Request $request){
@@ -188,6 +188,6 @@ class ProductController extends Controller
     public function import( Request $request ) {
         $file  = $request->file('file');
         Excel::import(new MedicineImport,$file);
-        return redirect(route('product.index'))->with('success','Data Imported Successfully');
+        return redirect(route('api.product.index'))->with('success','Data Imported Successfully');
     }
 }

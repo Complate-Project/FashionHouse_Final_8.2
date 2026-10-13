@@ -98,10 +98,10 @@
 <script>
     $('.Print').click(function () {
         $.ajax({
-            url: "{{ route('shop.payment.datewise.print') }}",
+            url: "{{ route('shop.payment.datewise.shop.print') }}",
             type: 'GET',
             success: function (){
-                window.open('{{ route('shop.payment.datewise.print') }}','_blank');
+                window.open('{{ route('shop.payment.datewise.shop.print') }}','_blank');
             }
         });
     });

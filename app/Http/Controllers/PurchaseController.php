@@ -149,6 +149,11 @@ class PurchaseController extends Controller
         return response()->json($data);
     }
 
+    public function clean()
+    {
+        return redirect()->back();
+    }
+
     public function item_save(Request $request)
     {
 

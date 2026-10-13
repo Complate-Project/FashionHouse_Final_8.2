@@ -66,6 +66,12 @@
                                         <span class="mini-sub-pro">Sales Man</span>
                                     </a>
                                 </li>
+                                <li>
+                                    <a title="Conversion" href="{{ route('conversion.index') }}">
+                                        <i class="fa fa-exchange sub-icon-mg" aria-hidden="true"></i>
+                                        <span class="mini-sub-pro">Conversion</span>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                         {{--   <li class="">
@@ -673,6 +679,12 @@
                                 <a title="Delivery" href="{{ route('delivery.index') }}">
                                     <i class="fa fa-truck sub-icon-mg" aria-hidden="true"></i>
                                     <span class="mini-sub-pro">Sales Man</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a title="Conversion" href="{{ route('conversion.index') }}">
+                                    <i class="fa fa-exchange sub-icon-mg" aria-hidden="true"></i>
+                                    <span class="mini-sub-pro">Conversion</span>
                                 </a>
                             </li>
                         </ul>

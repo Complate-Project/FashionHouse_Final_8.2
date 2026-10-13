@@ -150,7 +150,6 @@ Route::namespace('App\Http\Controllers')->group(function () {
         Route::get('/status', 'SupplierController@status')->name('status');
         Route::get('/delete', 'SupplierController@destroy')->name('destroy');
         Route::get('/details', 'PurchaseController@details')->name('details');
-        Route::get('/delete', 'SupplierController@destroy')->name('destroy');
     });
 
     //-------------------------- Customer ------------------------
@@ -173,6 +172,16 @@ Route::namespace('App\Http\Controllers')->group(function () {
         Route::get('/status', 'DeliveryController@status')->name('status');
         Route::get('/destroy', 'DeliveryController@destroy')->name('destroy');
         Route::get('/details', 'SaleController@details')->name('details');
+    });
+
+    //-------------------------- Conversion ------------------------
+    Route::prefix('conversion')->name('conversion.')->group(function () {
+        Route::get('/index', 'ConversionController@index')->name('index');
+        Route::post('/store', 'ConversionController@store')->name('store');
+        Route::get('/edit', 'ConversionController@edit')->name('edit');
+        Route::post('/update', 'ConversionController@update')->name('update');
+        Route::get('/status', 'ConversionController@status')->name('status');
+        Route::get('/destroy', 'ConversionController@destroy')->name('destroy');
     });
 
     //-------------------------- Category ------------------------
@@ -238,6 +247,7 @@ Route::namespace('App\Http\Controllers')->group(function () {
         Route::any('/getPrice', 'PurchaseController@getPrice')->name('getPrice');
         Route::any('/clientinfo', 'PurchaseController@clientinfo')->name('clientinfo');
         Route::any('/getMedicine', 'PurchaseController@getMedicine')->name('getMedicine');
+        Route::get('/all-clear', 'PurchaseController@clean')->name('clean');
         Route::post('/item-save', 'PurchaseController@item_save')->name('submit');
     });
 
@@ -272,7 +282,7 @@ Route::namespace('App\Http\Controllers')->group(function () {
         Route::get('/all-customer', [ReturnPurchaseController::class, 'Get_Customer'])->name('customer');
         Route::post('/search', [ReturnPurchaseController::class, 'AutoSearch'])->name('search');
         Route::post('/data-get', [ReturnPurchaseController::class, 'search_result'])->name('data');
-        Route::delete('/remove-form-cart', [ReturnPurchaseController::class, 'remove_item'])->name('remove');
+        Route::delete('/remove-form-cart', [ReturnPurchaseController::class, 'remove_item'])->name('remove.item');
         Route::post('/add-item', 'ReturnPurchaseController@add_item')->name('item');
         Route::post('/add-batch', 'ReturnPurchaseController@add_batch')->name('batch');
         Route::post('/add-qty', 'ReturnPurchaseController@add_qty')->name('qty');
@@ -502,10 +512,9 @@ Route::namespace('App\Http\Controllers')->group(function () {
     //Payment
     Route::prefix('shop-payment')->name('shop.payment.')->group(function () {
         Route::get('/datewise', 'ShopController@datewise')->name('datewise');
-        Route::get('/datewise-print', 'ShopController@datewise_print')->name('datewise.print');
+        Route::get('/shop-datewise-print', 'ShopController@datewise_print')->name('datewise.shop.print');
         Route::get('/reference-wise', 'ShopController@reference_datewise')->name('reference.wise');
         Route::get('/reference-wise-print', 'ShopController@reference_datewise_print')->name('reference.wise.print');
-        Route::get('/datewise-report', 'ShopController@datewise_report')->name('datewise.report');
         Route::get('/datewise-report', 'PaymentController@datewise_report')->name('datewise.report');
         Route::get('/datewise-print', 'PaymentController@datewise_print')->name('datewise.print');
     });

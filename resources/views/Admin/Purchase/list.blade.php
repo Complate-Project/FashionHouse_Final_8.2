@@ -77,13 +77,11 @@
                               <label for="" class="col-sm-2 form-control-label">Manufacturer</label>
                              
                                 <select class="selectpicker SUP supplier"  data-live-search="true" id="manufacturer" name="supplier" required>
-                           
-{{-- 
-                            <option data-tokens="">Select Manufacturer</option>
-                                 @foreach ($suppliers as $supplier)
-                                  <option data-tokens="{{$supplier->id}}" value="{{$supplier->id}}">{{$supplier->name}}</option>
-                                 @endforeach
-                            </select>             --}}
+                                    <option data-tokens="">Select Manufacturer</option>
+                                    @foreach ($suppliers as $supplier)
+                                        <option data-tokens="{{ $supplier->id }}" value="{{ $supplier->id }}">{{ $supplier->name }}</option>
+                                    @endforeach
+                                </select>
                             </div>
 
                             <div class="col-lg-3">

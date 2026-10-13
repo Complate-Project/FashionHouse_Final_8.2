@@ -48,7 +48,7 @@ Route::middleware('auth:api')->group(function () {
     */
 
     Route::prefix('product')
-        ->name('product.')
+        ->name('api.product.')
         ->group(function () {
 
             Route::get('/list', [ProductController::class, 'index'])
@@ -89,7 +89,7 @@ Route::middleware('auth:api')->group(function () {
     */
 
     Route::prefix('purchase')
-        ->name('purchase.')
+        ->name('api.purchase.')
         ->group(function () {
 
             Route::get('/list', [PurchaseController::class, 'index'])
